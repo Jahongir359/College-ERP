@@ -47,11 +47,16 @@ SCHOOL_MODULES = (
     "api/family.py",
     "api/parent_messages.py",
     "parents.py",
+    "parents_sms.py",
+    "api/password_reset_views.py",
     "school.py",
     "school_admin_views.py",
+    "school_board_views.py",
     "school_timetable_views.py",
+    "school_register_report_views.py",
     "school_demo.py",
     "school_forms.py",
+    "push.py",
 )
 
 _CALL = re.compile(r"\.(?:filter|exclude|get)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)", re.S)
@@ -192,6 +197,24 @@ class SchoolHelperScopeTests(_SchoolFixture, TestCase):
         Enrollment.objects.filter(student=self.kid, group=self.class_7b).update(is_active=False)
         classes = branching.filter_classes_for_user(_reload(self.kid.admin), Group.objects.all())
         self.assertFalse(classes.exists())
+
+    def test_filter_homeroom_classes_for_user(self):
+        def visible(user):
+            return set(
+                branching.filter_homeroom_classes_for_user(_reload(user), Group.objects.all())
+            )
+
+        cases = [
+            ("homeroom teacher", self.homeroom.admin, {self.class_7b}),
+            ("subject teacher", self.subject_teacher.admin, set()),
+            ("super admin", self.super_admin, set()),
+            ("branch admin", self.branch_admin, set()),
+            ("student", self.kid.admin, set()),
+            ("parent", self.parent_user, set()),
+        ]
+        for name, user, expected in cases:
+            with self.subTest(name):
+                self.assertEqual(visible(user), expected)
 
     def test_filter_parent_links_for_user(self):
         def visible(user):
