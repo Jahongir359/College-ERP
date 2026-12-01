@@ -91,7 +91,7 @@ it. Fix it like any other task. Never silently "fix" another task's code without
 | P0 | Foundations: hosting, domain, open PRs merged, staging, monitoring | In progress — 1/8 |
 | P1 | ERP school data model: years and quarters, classes, subjects, parents | Done — 8/8 |
 | P2 | ERP school features: timetable, register, gradebook, parent messages, push | In progress — 7/8 |
-| PD | Design: rules, mockups, owner approval (before P3/P4 code) | In progress — 6/9 (mockups 1–20b drawn) |
+| PD | Design: rules, mockups, owner approval (before P3/P4 code) | In progress — 7/9 (mockups 1–20b drawn) |
 | P3 | Web screens for admins (D15: teachers use the app) | Done 2026-11-11 — 8/8 (P3.4, P3.5 dropped) |
 | P4 | App: choice screen, parent role, School screens | In progress — 5/11 (P4.11 dropped, P4.12 Release 2) |
 | P5 | Store readiness (Android and iPhone builds, listings, policies) | Open — 0/9 |
@@ -735,9 +735,12 @@ parent (other child) 403/404**, anonymous 401. Write them as one table-driven te
 
 ### PD — Design (before P3/P4 code for each screen)
 
-- [ ] **PD.1** Design rules in code: bundle Fraunces (School display text), School gold highlight token, type scale and spacing constants in
+- [x] **PD.1** Design rules in code: bundle Fraunces (School display text), School gold highlight token, type scale and spacing constants in
       `IceTokens` (app) and brand CSS (web) per section 6.2; a small "component sheet" screen in debug
-      builds showing buttons, chips, cards, status pills, empty/error states in both brands, light/dark.
+      builds showing buttons, chips, cards, status pills, empty/error states in both brands, light/dark. — done 2026-10-31, PR #65; verified: full suite
+      701 OK, flutter test 69 OK, `test/design_tokens_test.dart` (tokens, contrast, Study Center tokens unchanged, sheet
+      renders), `SchoolBrandStylesheetTests.test_defines_design_rule_tokens`; screenshot
+      `school-app-screens/pd1-components.png`
 - [x] **PD.2** Mockups: choice screen and login (both brands) — done 2026-10-23, PR #27; screens 1–3 in
       section 6.0 (Uzbek; ru/en and dark are checked with real screenshots in the build PR, 0.1).
 - [x] **PD.3** Mockups: parent home with child switcher (light and dark), attendance calendar, homework,
@@ -1124,6 +1127,12 @@ Newest first. One line per session: date — tasks — PR — note for the next 
   Local screenshots need `SCHOOL_BRAND_ENABLED=True`, else demo parents get the Study Center brand.
   Next on this line: P4.5 timetable tab, then P4.8 (homework, payments, messages).
 
+- 2026-10-31 — PD.1 done (PR #65): Fraunces 600 bundled (OFL; Latin only, Cyrillic and ʻ fall back to
+  Inter), School gold `SchoolColors.gold/goldInk/goldSoft` and `IceTokens.highlight*`, `IceType` and
+  `IceSpace` in `lib/core/theme/ice_type.dart`, the same tokens in `brand-school.css`, debug-only
+  component sheet at `/debug/components`. Build screens with these; don't hard-code sizes or gold.
+  Brought up to main 2026-11-16 (after P4.2, P4.3): the router's `appRedirect` wraps `roleRedirect`.
+
 - 2026-11-11 — PL.2 backend and web half (`feat/school-pl2-password-reset`, on top of #58): parents' SMS
   code reset API, reset audit log on the parent page, "Send login by SMS". Migration 0052. Next on this
   line: the app's "Forgot password?" screens against `auth/password-reset/` (+ `confirm/`); Eskiz
@@ -1137,6 +1146,15 @@ Newest first. One line per session: date — tasks — PR — note for the next 
   (API flag + 403 gate with `code` in the body). Migration `0051_customuser_must_change_password`
   (after P2.8's 0050). QA fixes: the app's login records `last_login`; class letters go only to
   parents who never signed in **and** still have an office-set password; `api_login` allowed.
+
+- 2026-11-11 — P3.9 follow-up, part 2 (`feat/center-admin-pages-3`): vocabulary days, stories, the story
+  form and the enrollments list are on the Admin UI kit and in uz/ru. **Bug fixed:** the vocabulary days
+  page raised an error as soon as one vocabulary day existed (the view annotated `word_count`, which is a
+  property on `VocabularyDay`); its "Released" and "Words" numbers were also wrong. Proof
+  `school-app-screens/p3.9e-pages.png`. Still open: admin_manage_seasons and admin_leaderboard_settings
+  (super admin only), the home's lower charts, phone card chips (`admin-manage-mobile.css`), choice and
+  field labels that come from models and forms (story type "Announcement", "Story title" placeholder,
+  "Student" on the one-off invoice).
 
 - 2026-11-11 — P3.9 follow-up, part 1 (`feat/center-admin-pages-2`, on top of #79): the group page, collections,
   generate invoices, one-off invoice, record payment and enroll student are on the Admin UI kit and in
