@@ -551,6 +551,10 @@ class S {
     '{d} December': '{d}-dekabr',
     'Could not load the register': 'Davomat yuklanmadi',
     'Check your connection and try again.': 'Internetni tekshirib, qayta urinib koʻring.',
+    // ── App update screen (P4.12) ────────────────────────────────────────
+    'Update required': 'Yangilash kerak',
+    'This version of the app is no longer supported. Please install the latest version to continue.': 'Ilovaning bu versiyasi endi qoʻllab-quvvatlanmaydi. Davom etish uchun eng soʻnggi versiyasini oʻrnating.',
+    'Update': 'Yangilash',
   };
 
   static const _ru = <String, String>{
@@ -1100,6 +1104,10 @@ class S {
     '{d} December': '{d} декабря',
     'Could not load the register': 'Не удалось загрузить журнал',
     'Check your connection and try again.': 'Проверьте подключение и попробуйте ещё раз.',
+    // ── App update screen (P4.12) ────────────────────────────────────────
+    'Update required': 'Требуется обновление',
+    'This version of the app is no longer supported. Please install the latest version to continue.': 'Эта версия приложения больше не поддерживается. Установите последнюю версию, чтобы продолжить.',
+    'Update': 'Обновить',
   };
 
   static const _ko = <String, String>{
@@ -1646,6 +1654,10 @@ class S {
     '{d} December': '12월 {d}일',
     'Could not load the register': '출석부를 불러오지 못했습니다',
     'Check your connection and try again.': '연결을 확인하고 다시 시도하세요.',
+    // ── App update screen (P4.12) ────────────────────────────────────────
+    'Update required': '업데이트 필요',
+    'This version of the app is no longer supported. Please install the latest version to continue.': '이 버전의 앱은 더 이상 지원되지 않습니다. 계속하려면 최신 버전을 설치하세요.',
+    'Update': '업데이트',
   };
 
   /// Translate [key] (the English string doubles as the key).

@@ -7,6 +7,7 @@ import 'core/settings/app_settings.dart';
 import 'core/theme/brand_notice.dart';
 import 'core/theme/brand_provider.dart';
 import 'core/theme/ice_tokens.dart';
+import 'core/update/app_update.dart';
 
 final sharedPrefsProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError(),
@@ -71,7 +72,10 @@ class IcebergApp extends ConsumerWidget {
           ),
           // Remembers the brand and tells the user when the account
           // switched it (plan 5.1).
-          child: BrandWatcher(child: child ?? const SizedBox.shrink()),
+          child: BrandWatcher(
+            // Too old an app version shows the "update" screen instead (P4.12).
+            child: UpdateGate(child: child ?? const SizedBox.shrink()),
+          ),
         );
       },
     );
